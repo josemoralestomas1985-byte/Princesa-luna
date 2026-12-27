@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>La princesa de la luna</title>
+<meta name="theme-color" content="#101842">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Princesa Luna">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#070b24 0%,#101842 55%,#1d2a5e 100%);color:#f3ecd9;min-height:100vh;overflow-x:hidden}
@@ -130,4 +138,5 @@ function saltarFinalDemo(){if(!estado||!estado.start)return;estado.demoOffset=(t
 function borrarDemo(){localStorage.removeItem(CLAVE);estado=null;pantallaInicio()}
 estrellas();cargar();pintarSonido();pantallaInicio();
 window.__PL={pruebaDelDia:pruebaDelDia,finalSegun:finalSegun,diaActual:diaActual,nuevaPartida:nuevaPartida,elegir:elegir,continuar:continuar,avanzarDemo:avanzarDemo,saltarFinalDemo:saltarFinalDemo,getEstado:function(){return estado},getPrueba:function(){return pruebaActual}};
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script></body></html>
